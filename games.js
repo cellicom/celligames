@@ -98,6 +98,26 @@ window.GAMES = {
       "screens": [
         "assets/webalchemy/screen-1.png"
       ]
+    },
+    {
+      "id": "cortocircuito",
+      "name": "Corto Circuito",
+      "url": "https://cortocircuitogame.vercel.app",
+      "players": 4,
+      "genres": [
+        { "it": "Corse", "en": "Racing" },
+        { "it": "A turni", "en": "Turn-based" },
+        { "it": "Retrò", "en": "Retro" }
+      ],
+      "languages": ["it", "en", "es", "fr"],
+      "color": "#ff4d4d",
+      "description": {
+        "it": "Corse a 8 bit a turni per 2-4 giocatori: tira il dado, schiva l'olio, usa boost e NOS e taglia per primo il traguardo. In locale o online con gli amici.",
+        "en": "Turn-based 8-bit racing for 2-4 players: roll the dice, dodge the oil, use boosts and NOS and cross the finish line first. Local or online with friends."
+      },
+      "screens": [
+        "assets/cortocircuito/screen-1.png"
+      ]
     }
   ]
 }

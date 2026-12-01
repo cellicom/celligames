@@ -29,8 +29,8 @@
       playAria: (name) => `Play ${name}`, loadError: 'Unable to load games.',
     },
   };
-  const LANG_NAMES = { it: 'Italiano', en: 'English' };
-  const LANG_FLAGS = { it: '🇮🇹', en: '🇬🇧' };
+  const LANG_NAMES = { it: 'Italiano', en: 'English', es: 'Español', fr: 'Français' };
+  const LANG_FLAGS = { it: '🇮🇹', en: '🇬🇧', es: '🇪🇸', fr: '🇫🇷' };
   // chip colors: each distinct genre gets the next palette color (same genre = same color everywhere)
   const CHIP_COLORS = ['#ff2bd6', '#22e1ff', '#ffd84a', '#18e07a', '#ff7a3d', '#a66bff', '#ff4d6d', '#4dd2ff'];
   const genreColors = new Map();

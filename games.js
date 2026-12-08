@@ -118,6 +118,26 @@ window.GAMES = {
       "screens": [
         "assets/cortocircuito/screen-1.png"
       ]
+    },
+    {
+      "id": "thetimemachine",
+      "name": "The Time Machine",
+      "url": "https://thetimemachinegame.vercel.app",
+      "players": 4,
+      "genres": [
+        { "it": "Carte", "en": "Cards" },
+        { "it": "Educativo", "en": "Educational" },
+        { "it": "Retrò", "en": "Retro" }
+      ],
+      "languages": ["it", "en"],
+      "color": "#f0c850",
+      "description": {
+        "it": "Gioco di carte educativo in pixel art sulla storia: pesca un evento o un'invenzione e piazzalo nel punto giusto della tua linea del tempo, senza conoscerne l'anno. Da 1 a 4 giocatori, in locale o online.",
+        "en": "Educational pixel-art card game about history: draw an event or invention and place it in the right spot on your timeline, without knowing its year. 1-4 players, local or online."
+      },
+      "screens": [
+        "assets/thetimemachine/screen-1.png"
+      ]
     }
   ]
 }

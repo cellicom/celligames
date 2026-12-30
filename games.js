@@ -139,6 +139,113 @@ window.GAMES = {
         "assets/thetimemachine/screen-1.png"
       ]
     }
+  ],
+  // Sezione Tool: ogni voce ha la sua grafica in tools.css (classe "tool--<id>").
+  // "props": immagini appoggiate sul tavolo.
+  "tools": [
+    {
+      "id": "wow-lifecounter",
+      "name": "WoW TCG Lifecounter",
+      "url": "https://wowtcg.cellicomsoft.com",
+      "languages": ["en"],
+      "kind": { "it": "Segnapunti per il gioco di carte", "en": "Life counter for the card game" },
+      "description": {
+        "it": "Scegli il tuo eroe e tieni il conto dei danni durante la partita, con timer, vibrazione e lato dell'avversario ruotato.",
+        "en": "Pick your hero and track damage during the match, with a timer, vibration and a rotated opponent side."
+      },
+      "screen": "assets/wow-lifecounter/screen-1.png"
+    },
+    {
+      "id": "pago",
+      "name": "P.A.G.O.",
+      "url": "https://cellicom.github.io/pago/",
+      "source": "https://github.com/cellicom/pago",
+      "languages": ["it"],
+      "kind": { "it": "Progetta Avventure per Green Oaks", "en": "Adventure designer for Green Oaks" },
+      "description": {
+        "it": "Per il Narratore del gioco di ruolo con gli anziani di una casa di riposo: genera avventure, prepara la sessione e gestiscila al tavolo. Serve il manuale.",
+        "en": "For the Narrator of the role-playing game about retirement home residents: generate adventures, prepare the session and run it at the table. Requires the rulebook."
+      },
+      "screen": "assets/pago/screen-1.png",
+      "props": ["assets/pago/carta-0.jpg", "assets/pago/carta-16.jpg", "assets/pago/carta-39.jpg"]
+    },
+    {
+      "id": "cago",
+      "name": "C.A.G.O.",
+      "url": "https://cellicom.github.io/cago/",
+      "source": "https://github.com/cellicom/cago",
+      "languages": ["it"],
+      "kind": { "it": "Companion Aggiornato per Green Oaks", "en": "Player companion for Green Oaks" },
+      "description": {
+        "it": "Per i giocatori: la scheda del tuo Anziano, il mazzo per le prove e i generatori di descrittori, eventi e pettegolezzi. Serve il manuale.",
+        "en": "For players: your resident's character sheet, the deck for checks and generators for traits, events and gossip. Requires the rulebook."
+      },
+      "screen": "assets/cago/screen-1.png",
+      "props": ["assets/cago/anziano.jpg"]
+    },
+    {
+      "id": "morcarquest",
+      "name": "MorcarQuest",
+      "url": "https://morcarquest.vercel.app",
+      "languages": ["it", "en"],
+      "kind": { "it": "HeroQuest senza Master", "en": "HeroQuest without a game master" },
+      "description": {
+        "it": "Tiene la plancia al posto del Master: rivela stanze, mostri e trappole, legge le missioni e tira i dadi. Progetto amatoriale non ufficiale.",
+        "en": "Runs the board in place of the game master: reveals rooms, monsters and traps, reads the quests and rolls the dice. Unofficial fan project."
+      },
+      "screen": "assets/morcarquest/screen-1.png"
+    },
+    {
+      "id": "onesecond",
+      "name": "One Second Has Passed",
+      "url": "https://onesecondhaspassed.vercel.app",
+      "languages": ["en"],
+      "kind": { "it": "Il web inutile", "en": "The useless web" },
+      "description": {
+        "it": "Conta i secondi che passano, in parole, con la massima tensione possibile. Non serve a niente.",
+        "en": "Counts the passing seconds, in words, with as much menace as possible. It is good for nothing."
+      },
+      "screen": "assets/onesecond/screen-1.png"
+    }
+  ],
+  // Sezione Boardgames: stessa struttura dei tool, più "logo", "players", "age", "duration".
+  "boardgames": [
+    {
+      "id": "rollageddon",
+      "name": "Rollageddon",
+      "url": "https://www.cellicomsoft.com/progetti/rollageddon/",
+      "languages": ["it", "en", "fr", "es", "de", "ru", "ja", "zh"],
+      "players": "4–12",
+      "age": "12+",
+      "duration": "30–45 min",
+      "kind": { "it": "Battaglia a squadre con dadi e carte", "en": "Team battle with dice and cards" },
+      "description": {
+        "it": "Non si tratta solo di fortuna: con i tuoi compagni pianifichi tattiche che combinano la casualità dei dadi con la strategia delle carte. Vince la squadra più affiatata.",
+        "en": "It is not just luck: you and your team plan tactics that combine the randomness of dice with the strategy of cards. The tightest team wins."
+      },
+      "screen": "assets/rollageddon/cover.jpg",
+      "logo": "assets/rollageddon/logo.png",
+      "comingSoon": true,
+      "props": ["assets/rollageddon/foto.jpg"]
+    },
+    {
+      "id": "rollageddon-duel",
+      "name": "Rollageddon Duel",
+      "url": "https://www.cellicomsoft.com/progetti/rollageddon-duel/",
+      "languages": ["it", "en", "fr", "es", "de", "ru", "ja", "zh"],
+      "players": "2",
+      "age": "14+",
+      "duration": "20–40 min",
+      "kind": { "it": "Duello tra due campioni", "en": "A duel between two champions" },
+      "description": {
+        "it": "Guida l'ascesa del tuo campione: in una corsa contro il tempo lo potenzi per schiacciare il rivale, abbattere la sua torre e dominare il territorio.",
+        "en": "Lead your champion's rise: race against time to power up, crush your rival, bring down their tower and rule the land."
+      },
+      "screen": "assets/rollageddon-duel/cover.jpg",
+      "logo": "assets/rollageddon-duel/logo.png",
+      "comingSoon": true,
+      "props": ["assets/rollageddon-duel/foto.jpg"]
+    }
   ]
 }
 ;

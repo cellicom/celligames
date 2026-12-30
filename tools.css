@@ -1,0 +1,329 @@
+/* ---------- Tool section: everything lies on a wooden table ---------- */
+.panel[hidden] { display: none; }
+
+body[data-section="tools"] {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255,214,150,.18), transparent 65%),
+    repeating-linear-gradient(90deg, transparent 0 138px, rgba(0,0,0,.45) 138px 141px),
+    repeating-linear-gradient(88deg, rgba(0,0,0,.14) 0 3px, transparent 3px 11px, rgba(255,200,130,.05) 11px 13px, transparent 13px 29px),
+    #4a2c17;
+}
+
+/* boardgames: a teal felt gaming cloth, woven, under a single lamp */
+body[data-section="boardgames"] {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(150,255,230,.14), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px),
+    radial-gradient(ellipse at 50% 45%, #14524f, #06211f 85%);
+}
+body[data-section="boardgames"] .footer { color: #cfe6e0; }
+
+.tool .mat {
+  width: 100%;
+  max-width: 900px;
+  height: 100%;
+  max-height: 640px;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(14px, 3vw, 32px);
+  border-radius: 20px;
+  box-shadow: 0 24px 40px rgba(0,0,0,.55);
+}
+.tool-prop { position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.tool-frame { height: 100%; max-width: 100%; aspect-ratio: 5 / 9; min-height: 0; }
+.tool-shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tool-props img { position: absolute; }
+
+.sheet { align-self: center; max-height: 100%; min-height: 0; overflow: auto; padding: clamp(14px, 2.5vw, 28px); }
+.tool-name { margin: 0; font-size: clamp(22px, 3vw, 34px); line-height: 1.15; }
+.tool-kind { margin: 4px 0 14px; }
+.sheet .desc { color: inherit; margin-bottom: 14px; }
+.tool-langs { display: flex; gap: 10px; align-items: center; margin: 0 0 16px; }
+.tool-langs dd { margin: 0; }
+.tool-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.tool-open { display: inline-block; padding: 12px 22px; font-weight: 700; text-decoration: none; }
+.tool-source { color: inherit; font-size: 14px; }
+.tool a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- WoW TCG: tavern playmat, parchment and gilded card ---------- */
+.tool--wow-lifecounter .mat {
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(255,170,60,.28), transparent 60%),
+    linear-gradient(160deg, #3a1712, #170807);
+  border: 3px solid #b8892f;
+  outline: 1px solid #b8892f;
+  outline-offset: -10px;
+}
+.tool--wow-lifecounter .tool-frame {
+  padding: 10px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f3d487, #8a6420 45%, #e0b85a 70%, #5c3f10);
+  transform: rotate(-3deg);
+  box-shadow: 0 12px 24px rgba(0,0,0,.6);
+}
+.tool--wow-lifecounter .tool-shot { border-radius: 8px; }
+.tool--wow-lifecounter .sheet {
+  color: #2e1a0b;
+  font-family: "EB Garamond", Georgia, serif;
+  background: radial-gradient(ellipse at center, #f1dcaa 55%, #c99f5c);
+  border-radius: 6px;
+  box-shadow: inset 0 0 30px rgba(110,60,10,.45);
+}
+.tool--wow-lifecounter .tool-name { font-family: Cinzel, Georgia, serif; font-weight: 800; color: #6e160d; }
+.tool--wow-lifecounter .tool-kind { font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 14px; }
+.tool--wow-lifecounter .desc { font-size: 18px; }
+.tool--wow-lifecounter .tool-open {
+  font-family: Cinzel, Georgia, serif;
+  color: #fbe8b8;
+  background: #6e160d;
+  border: 2px solid #b8892f;
+  border-radius: 4px;
+}
+
+/* ---------- P.A.G.O.: the Narrator's side — green baize, clipboard, briscola cards ---------- */
+.tool--pago .mat {
+  background:
+    repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,.035) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at center, #1f7a48, #0c4327);
+  border: 10px solid #2b190c;
+}
+.tool--pago .tool-frame {
+  padding: 34px 10px 10px;
+  position: relative;
+  border-radius: 10px;
+  background: #a9713d;
+  box-shadow: 0 12px 24px rgba(0,0,0,.5);
+  transform: rotate(2deg);
+}
+.tool--pago .tool-frame::before { /* the clip */
+  content: "";
+  position: absolute;
+  top: -8px; left: 30%; width: 40%; height: 32px;
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(#f4f6f7, #8d989e);
+  box-shadow: 0 3px 4px rgba(0,0,0,.4);
+}
+.tool--pago .tool-props img { width: 27%; bottom: -4px; border-radius: 6px; box-shadow: 0 6px 12px rgba(0,0,0,.5); }
+.tool--pago .tool-props img:nth-child(1) { left: -2%; transform: rotate(-22deg); }
+.tool--pago .tool-props img:nth-child(2) { left: 14%; transform: rotate(-7deg) translateY(-6px); }
+.tool--pago .tool-props img:nth-child(3) { left: 32%; transform: rotate(10deg); }
+.tool--pago .sheet {
+  color: #25211c;
+  font-family: "Special Elite", "Courier New", monospace;
+  background:
+    linear-gradient(90deg, transparent 26px, #d9776b 26px 28px, transparent 28px),
+    repeating-linear-gradient(transparent 0 27px, #c5d6e0 27px 28px),
+    #fbfaf4;
+  padding-left: 42px;
+  transform: rotate(-.6deg);
+  box-shadow: 0 10px 20px rgba(0,0,0,.4);
+}
+.tool--pago .desc { line-height: 28px; }
+.tool--pago .tool-open { color: #fff; background: #006d92; border-radius: 3px; box-shadow: 4px 4px 0 #25211c; }
+
+/* ---------- C.A.G.O.: the resident's side — plaid blanket, medical record, portrait ---------- */
+.tool--cago .mat {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 34px, rgba(20,40,70,.45) 34px 58px, transparent 58px 66px, rgba(255,226,150,.5) 66px 69px, transparent 69px 92px),
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(20,40,70,.45) 34px 58px, transparent 58px 66px, rgba(255,226,150,.5) 66px 69px, transparent 69px 92px),
+    #a8362c;
+}
+.tool--cago .tool-frame {
+  padding: 8px;
+  border-radius: 30px;
+  background: #1d2327;
+  box-shadow: 0 12px 24px rgba(0,0,0,.55);
+}
+.tool--cago .tool-shot { border-radius: 22px; }
+.tool--cago .tool-props img { /* polaroid of the resident */
+  width: 40%; right: -4%; bottom: 2%;
+  padding: 7px 7px 26px; background: #fff;
+  transform: rotate(8deg);
+  box-shadow: 0 8px 16px rgba(0,0,0,.45);
+}
+.tool--cago .sheet {
+  color: #14323f;
+  font-family: "Atkinson Hyperlegible", Verdana, sans-serif; /* large print: the residents' eyesight */
+  background: #fff;
+  border-radius: 4px;
+  border-top: 16px solid #006d92;
+  box-shadow: 0 10px 20px rgba(0,0,0,.4);
+}
+.tool--cago .tool-name { color: #006d92; }
+.tool--cago .tool-kind { font: 600 24px/1.1 Caveat, cursive; color: #a8362c; border-bottom: 2px dotted #7b9aa8; padding-bottom: 6px; }
+.tool--cago .desc { font-size: 17px; }
+.tool--cago .tool-open { color: #fff; background: #006d92; border-radius: 999px; font-size: 18px; }
+
+/* ---------- MorcarQuest: dungeon floor, quest scroll, combat dice ---------- */
+.tool--morcarquest .mat {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,150,50,.25), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 62px, #17181a 62px 66px),
+    repeating-linear-gradient(90deg, transparent 0 62px, #17181a 62px 66px),
+    #4b4d4f;
+  border: 8px solid #1c1a19;
+}
+.tool--morcarquest .tool-frame { padding: 8px; background: #111; border: 3px solid #a81d16; box-shadow: 0 12px 24px rgba(0,0,0,.65); }
+.tool--morcarquest .sheet {
+  color: #1e140c;
+  font-family: "EB Garamond", Georgia, serif;
+  background: #e8d9b0;
+  border-block: 14px solid #8f1a12;
+  box-shadow: 0 12px 24px rgba(0,0,0,.6);
+}
+.tool--morcarquest .tool-name { font-family: "Pirata One", serif; font-size: clamp(28px, 4vw, 46px); font-weight: 400; }
+.tool--morcarquest .tool-kind { font-family: "Pirata One", serif; font-size: 20px; color: #8f1a12; }
+.tool--morcarquest .desc { font-size: 18px; }
+.tool--morcarquest .tool-open { font: 400 20px "Pirata One", serif; color: #fff; background: #8f1a12; }
+
+/* ---------- One Second Has Passed: manga page, speed lines, menace ---------- */
+.tool--onesecond .mat {
+  position: relative;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(0,0,0,.28) 0 1deg, transparent 1deg 5deg),
+    radial-gradient(circle, #ffe94a 20%, #f2a900 55%, #4b136e);
+  border: 6px solid #000;
+}
+.tool--onesecond .mat::after {
+  content: "ゴゴゴゴ";
+  position: absolute;
+  right: 3%; top: 1%;
+  font: 900 clamp(24px, 4vw, 48px)/1 sans-serif;
+  color: #5b1a86;
+  -webkit-text-stroke: 2px #000;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.tool--onesecond .tool-frame { border: 6px solid #000; box-shadow: 10px 10px 0 #000; transform: skewY(-2deg); }
+.tool--onesecond .sheet { color: #111; background: #fff; border: 5px solid #000; box-shadow: 10px 10px 0 #5b1a86; }
+.tool--onesecond .tool-name { font-family: Bangers, Impact, sans-serif; font-weight: 400; letter-spacing: .03em; font-size: clamp(28px, 4vw, 46px); }
+.tool--onesecond .tool-kind { font-weight: 700; color: #5b1a86; }
+
+.tool--onesecond .tool-open { font: 400 22px Bangers, Impact, sans-serif; color: #ffe94a; background: #000; }
+
+/* this capture ends in an empty band: crop it */
+.tool--onesecond .tool-frame { aspect-ratio: 5 / 8; }
+
+/* ---------- Boardgames: box art, logo and box facts ---------- */
+.tool-name img { display: block; max-width: min(100%, 320px); max-height: 130px; margin: 0 auto; }
+.facts { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; text-align: center; }
+.facts div { flex: 1; padding: 6px 4px; border: 1px solid currentColor; border-radius: 6px; }
+.facts dt { font-size: 12px; opacity: .8; }
+.facts dd { margin: 0; font-weight: 700; }
+
+.tool[class*="rollageddon"] .tool-frame { aspect-ratio: 724 / 1024; height: auto; max-height: 100%; width: 100%; transform: rotate(-2deg); }
+.tool[class*="rollageddon"] .tool-shot { object-fit: contain; }
+.tool[class*="rollageddon"] .tool-props img {
+  width: 34%; right: -4%; bottom: -2%; max-height: 46%; object-fit: cover;
+  border: 4px solid #eee; transform: rotate(7deg); box-shadow: 0 8px 18px rgba(0,0,0,.6);
+}
+.tool[class*="rollageddon"] .sheet { color: #f6ead2; font-family: "EB Garamond", Georgia, serif; text-align: center; }
+.tool[class*="rollageddon"] .tool-kind { font: 600 16px/1.3 Cinzel, Georgia, serif; color: #ffc35a; }
+.tool[class*="rollageddon"] .desc { font-size: 17px; }
+.tool[class*="rollageddon"] :is(.tool-links, .tool-langs) { justify-content: center; }
+.tool[class*="rollageddon"] .tool-open { font: 600 15px Cinzel, Georgia, serif; }
+
+.badge {
+  position: absolute; left: -6px; top: 8%; z-index: 1;
+  padding: 8px 16px; transform: rotate(-12deg);
+  font: 800 clamp(14px, 1.8vw, 20px)/1 Cinzel, Georgia, serif; white-space: nowrap;
+  color: #2b1500; background: #ffd23f; border: 3px solid #2b1500; border-radius: 6px;
+  box-shadow: 0 0 0 3px #ffd23f, 0 8px 18px rgba(0,0,0,.6);
+}
+
+/* the battlefield: burning sky, iron and gold, glowing dice */
+.tool--rollageddon .mat {
+  background:
+    radial-gradient(circle at 18% 85%, rgba(255,120,20,.55), transparent 30%),
+    radial-gradient(circle at 85% 90%, rgba(255,70,10,.45), transparent 35%),
+    radial-gradient(ellipse at 50% 30%, #c4621c, #4a1d14 45%, #14121a 85%);
+  border: 4px solid #a8742a;
+}
+.tool--rollageddon .sheet { background: rgba(18,12,12,.86); border: 2px solid #a8742a; border-radius: 8px; box-shadow: 0 0 30px rgba(255,120,30,.35); }
+
+.tool--rollageddon .tool-open { color: #fff3d0; background: linear-gradient(#b8380f, #6e1606); border: 2px solid #e0a640; border-radius: 4px; }
+
+/* the two towers: sunset on one side, night on the other, a chain across */
+.tool--rollageddon-duel .mat {
+  background: linear-gradient(105deg, #ffb13b, #d4461c 30%, #7a1f24 49.6%, #e8d9b0 49.8% 50.2%, #14305c 50.4%, #0b1a38 75%, #050a1a);
+  border: 4px solid #7d7f86;
+}
+.tool--rollageddon-duel .sheet {
+  background: linear-gradient(160deg, rgba(40,22,30,.92), rgba(9,20,45,.94));
+  border: 6px ridge #8b8e96;
+  border-radius: 14px;
+}
+
+.tool--rollageddon-duel .tool-open { color: #fff; background: linear-gradient(90deg, #b8441a, #1d4a8a); border: 2px solid #c9ccd4; border-radius: 4px; }
+
+/* ---------- Tab bar: each category dresses it its own way (games keeps the neon of style.css) ---------- */
+/* tools: brass label plates screwed on a workbench */
+body[data-section="tools"] .tabs { background: #24150a; border: 1px solid #7a5a22; border-radius: 6px; box-shadow: inset 0 2px 6px rgba(0,0,0,.6); }
+body[data-section="tools"] .tab { font: 400 15px/1 "Special Elite", "Courier New", monospace; color: #e3c98f; border-radius: 3px; }
+body[data-section="tools"] .tab.is-active {
+  color: #2b1a05;
+  background:
+    radial-gradient(circle at 7px 50%, #5c4310 2px, transparent 3px),
+    radial-gradient(circle at calc(100% - 7px) 50%, #5c4310 2px, transparent 3px),
+    linear-gradient(#f6dc8c, #b8892f);
+  box-shadow: 0 3px 0 #6b4d14;
+}
+/* boardgames: cards of a hand, the chosen one is drawn out */
+body[data-section="boardgames"] .tabs { gap: 2px; padding: 0; background: none; border: 0; }
+body[data-section="boardgames"] .tab {
+  font: 600 14px/1 Cinzel, Georgia, serif;
+  color: #3a1c0a;
+  background: #e9d7a8;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px #e9d7a8, inset 0 0 0 3px #8a5a1e, 0 3px 8px rgba(0,0,0,.5);
+}
+body[data-section="boardgames"] .tab:nth-child(1) { rotate: -3deg; }
+body[data-section="boardgames"] .tab:nth-child(3) { rotate: 3deg; }
+body[data-section="boardgames"] .tab.is-active {
+  rotate: 0deg;
+  translate: 0 -4px;
+  color: #ffe9b0;
+  background: linear-gradient(#9c2a14, #5e1206);
+  box-shadow: inset 0 0 0 2px #5e1206, inset 0 0 0 3px #e0a640, 0 8px 14px rgba(0,0,0,.6);
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 760px) {
+  .tool .mat { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 12px; max-width: 420px; }
+  .tool--pago .mat { border-width: 6px; }
+  .sheet { max-height: none; padding: 12px 14px; }
+  .tool--pago .sheet { padding-left: 38px; }
+  .tool-name { font-size: 20px; }
+  .tool-kind { margin-bottom: 8px; }
+  .sheet .desc { font-size: 14px; margin-bottom: 8px; -webkit-line-clamp: 5; }
+  .tool--pago .tool-props img { width: 19%; }
+  .tool--cago .tool-props img { width: 28%; right: 6%; }
+  .tool--pago .desc { line-height: 1.4; }
+  .tool--cago .tool-kind { font-size: 20px; }
+  .tool-langs { display: none; }
+  .tool[class*="rollageddon"] .tool-langs { display: flex; margin-bottom: 8px; }
+  .tool[class*="rollageddon"] .tool-langs dt { display: none; }
+
+  .tool-open { padding: 9px 16px; }
+  .tool--morcarquest .tool-name, .tool--onesecond .tool-name { font-size: 28px; }
+
+  .tool-name img { max-height: 64px; }
+  .facts { margin-bottom: 8px; gap: 6px; }
+  .facts div { padding: 3px; }
+
+  .tool[class*="rollageddon"] .desc { font-size: 14px; -webkit-line-clamp: 3; }
+  .tool[class*="rollageddon"] .tool-kind { display: none; }
+  .tool[class*="rollageddon"] .tool-frame { height: 100%; width: auto; }
+}
+@media (max-width: 500px) {
+  .topbar { grid-template-columns: 1fr; justify-items: center; }
+  .topbar .tabs, .lang-switch { grid-column: 1; justify-self: center; }
+}
+@media (max-width: 600px) {
+  body[data-section="tools"] .tab { font-size: 13px; }
+  body[data-section="boardgames"] .tab { font-size: 12px; }
+}

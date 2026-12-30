@@ -1,36 +1,34 @@
 (() => {
   const SCREEN_INTERVAL = 3500;
 
-  const slider = document.getElementById('slider');
-  const dotsEl = document.getElementById('dots');
-  const prevBtn = document.querySelector('.nav-arrow.prev');
-  const nextBtn = document.querySelector('.nav-arrow.next');
   const tpl = document.getElementById('cabinet-tpl');
-
-  let current = 0;
-  let total = 0;
+  const toolTpl = document.getElementById('tool-tpl');
+  const carousels = {}; // one per tab: { move, items }
+  let section = 'games';
 
   // ---- i18n ----
   const I18N = {
     it: {
       metaDescription: 'Una sala giochi retrò con i giochi indie di cellicom: scegli un cabinato, inserisci la moneta e gioca, dal browser o dal telefono.',
-      categories: 'Categorie', sound: 'Suoni', enter: 'Tocca per entrare', comingSoon: 'Presto disponibile', language: 'Lingua',
-      prev: 'Gioco precedente', next: 'Gioco successivo',
+      categories: 'Categorie', sound: 'Suoni', enter: 'Tocca per entrare', language: 'Lingua',
+      prev: 'Precedente', next: 'Successivo',
       genre: 'Genere', players: 'Giocatori', languages: 'Lingue', playNow: 'Gioca ora',
-      disclaimer: 'Tutti i marchi, loghi, nomi e contenuti citati appartengono ai rispettivi proprietari e sono usati a solo scopo illustrativo e non commerciale. I giochi sono progetti indipendenti, non affiliati né approvati dai titolari di tali diritti. Per segnalazioni o richieste di rimozione, contattare l\'autore.',
+      disclaimer: 'Tutti i marchi, loghi, nomi e contenuti citati appartengono ai rispettivi proprietari e sono usati a solo scopo illustrativo e non commerciale. I giochi e i tool sono progetti indipendenti, non affiliati né approvati dai titolari di tali diritti. Per segnalazioni o richieste di rimozione, contattare l\'autore.',
       playAria: (name) => `Gioca a ${name}`, loadError: 'Impossibile caricare i giochi.',
+      openApp: 'Apri l\'app', discover: 'Scopri il gioco', age: 'Età', duration: 'Durata', source: 'Codice sorgente',
     },
     en: {
       metaDescription: 'A retro arcade of indie games by cellicom: pick a cabinet, insert a coin and play, in your browser or on your phone.',
-      categories: 'Categories', sound: 'Sound', enter: 'Tap to enter', comingSoon: 'Coming soon', language: 'Language',
-      prev: 'Previous game', next: 'Next game',
+      categories: 'Categories', sound: 'Sound', enter: 'Tap to enter', language: 'Language',
+      prev: 'Previous', next: 'Next',
       genre: 'Genre', players: 'Players', languages: 'Languages', playNow: 'Play now',
-      disclaimer: 'All trademarks, logos, names and content mentioned belong to their respective owners and are used for illustrative, non-commercial purposes only. The games are independent projects, not affiliated with or endorsed by those rights holders. For takedown requests or concerns, please contact the author.',
+      disclaimer: 'All trademarks, logos, names and content mentioned belong to their respective owners and are used for illustrative, non-commercial purposes only. The games and tools are independent projects, not affiliated with or endorsed by those rights holders. For takedown requests or concerns, please contact the author.',
       playAria: (name) => `Play ${name}`, loadError: 'Unable to load games.',
+      openApp: 'Open the app', discover: 'See the game', age: 'Age', duration: 'Playing time', source: 'Source code',
     },
   };
-  const LANG_NAMES = { it: 'Italiano', en: 'English', es: 'Español', fr: 'Français' };
-  const LANG_FLAGS = { it: '🇮🇹', en: '🇬🇧', es: '🇪🇸', fr: '🇫🇷' };
+  const LANG_NAMES = { it: 'Italiano', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', ru: 'Русский', ja: '日本語', zh: '中文' };
+  const LANG_FLAGS = { it: '🇮🇹', en: '🇬🇧', es: '🇪🇸', fr: '🇫🇷', de: '🇩🇪', ru: '🇷🇺', ja: '🇯🇵', zh: '🇨🇳' };
   // chip colors: each distinct genre gets the next palette color (same genre = same color everywhere)
   const CHIP_COLORS = ['#ff2bd6', '#22e1ff', '#ffd84a', '#18e07a', '#ff7a3d', '#a66bff', '#ff4d6d', '#4dd2ff'];
   const genreColors = new Map();
@@ -60,8 +58,6 @@
   };
   // a game field can be a plain string or { it, en }
   const loc = (v) => (v && typeof v === 'object' ? v[lang] || v.en || v.it || '' : v || '');
-
-  const slideGames = [];
 
   function buildCabinet(game) {
     const node = tpl.content.firstElementChild.cloneNode(true);
@@ -209,10 +205,60 @@
     return true;
   }
 
+  // a tool is a page laid out on the table: its theme is the "tool--<id>" class (see tools.css)
+  function buildTool(tool) {
+    const node = toolTpl.content.firstElementChild.cloneNode(true);
+    node.classList.add(`tool--${tool.id}`);
+    const name = node.querySelector('.tool-name');
+    if (tool.logo) {
+      const logo = document.createElement('img');
+      logo.src = tool.logo;
+      logo.alt = tool.name;
+      name.appendChild(logo);
+      // board games: same page, with box art, a "discover" link and the box facts
+      node.querySelector('.tool-open').dataset.i18n = 'discover';
+      ['players', 'age', 'duration'].forEach((k) => { node.querySelector(`.fact-${k}`).textContent = tool[k]; });
+    } else {
+      name.textContent = tool.name;
+      node.querySelector('.facts').remove();
+    }
+    const shot = node.querySelector('.tool-shot');
+    shot.src = tool.screen;
+    shot.alt = tool.logo ? tool.name : `${tool.name} screenshot`;
+    node.querySelector('.tool-open').href = tool.url;
+    const source = node.querySelector('.tool-source');
+    if (tool.source) source.href = tool.source;
+    else source.remove();
+    if (tool.comingSoon) {
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.lang = 'en';
+      badge.textContent = 'Coming Soon';
+      node.querySelector('.tool-prop').appendChild(badge);
+    }
+    (tool.props || []).forEach((src) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      node.querySelector('.tool-props').appendChild(img);
+    });
+    return node;
+  }
+
   // texts that depend on the current language
   function fillTexts(node, game) {
     const players = Math.max(1, Math.min(4, parseInt(game.players, 10) || 1));
     node.querySelector('.desc').textContent = loc(game.description);
+    const codes = game.languages || [];
+    const langsEl = node.querySelector('.spec-langs');
+    langsEl.textContent = codes.length ? codes.map((c) => LANG_FLAGS[c] || String(c).toUpperCase()).join(' ') : '—';
+    langsEl.title = codes.map((c) => LANG_NAMES[c] || c).join(', ');
+    node.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    node.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    if (node.classList.contains('tool')) {
+      node.querySelector('.tool-kind').textContent = loc(game.kind);
+      return;
+    }
     const genreEl = node.querySelector('.spec-genre');
     genreEl.textContent = '';
     const genres = game.genres || (game.genre ? [game.genre] : []);
@@ -225,12 +271,7 @@
     });
     if (!genres.length) genreEl.textContent = '—';
     node.querySelector('.spec-players').textContent = players === 1 ? '1' : `1–${players}`;
-    const codes = game.languages || [];
-    const langsEl = node.querySelector('.spec-langs');
-    langsEl.textContent = codes.length ? codes.map((c) => LANG_FLAGS[c] || String(c).toUpperCase()).join(' ') : '—';
-    langsEl.title = codes.map((c) => LANG_NAMES[c] || c).join(', ');
     node.querySelector('.info-link').setAttribute('aria-label', t('playAria', game.name));
-    node.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   }
 
   function setLang(next) {
@@ -248,7 +289,7 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    [...slider.children].forEach((node, i) => { if (slideGames[i]) fillTexts(node, slideGames[i]); });
+    Object.values(carousels).forEach((c) => c.items.forEach(([node, item]) => fillTexts(node, item)));
   }
 
   document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -293,19 +334,57 @@
     o.stop(t0 + 0.15);
   }
 
-  // 16 steps at 140 bpm (8ths): bass + arpeggio over Am - F - C - G
-  const BASS = [110, 87.31, 130.81, 98];
-  const ARP = [[220, 261.63, 329.63], [174.61, 220, 261.63], [261.63, 329.63, 392], [196, 246.94, 293.66]];
-  const STEP = 60 / 140 / 2;
+  // one tune per category; a step is an 8th note, chords change every `len` steps
+  const TUNES = {
+    // arcade chiptune: bass + arpeggio over Am - F - C - G
+    games: {
+      bpm: 140, len: 8,
+      chords: [[110, 220, 261.63, 329.63], [87.31, 174.61, 220, 261.63], [130.81, 261.63, 329.63, 392], [98, 196, 246.94, 293.66]],
+      play([bass, ...c], i, at, d) {
+        if (i % 2 === 0) tone(bass, at, d * 1.6, 'triangle', 0.5, musicGain);
+        tone(c[[0, 1, 2, 1][i % 4]] * (i >= 4 ? 2 : 1), at, d * 0.8, 'square', 0.12, musicGain);
+      },
+    },
+    // tools: a calm tavern lute in 3/4 over Dm - C - Bb - A
+    tools: {
+      bpm: 96, len: 6,
+      chords: [[146.83, 293.66, 349.23, 440], [130.81, 261.63, 329.63, 392], [116.54, 233.08, 293.66, 349.23], [110, 220, 277.18, 329.63]],
+      play([bass, a, b, c], i, at, d) {
+        if (i === 0) tone(bass, at, d * 6, 'sine', 0.6, musicGain);
+        tone([a, b, c, a * 2, c, b][i], at, d * 2.5, 'triangle', 0.35, musicGain);
+      },
+    },
+    // boardgames: war drums and low horns over Dm - Bb - F - C
+    boardgames: {
+      bpm: 84, len: 8,
+      chords: [[73.42, 146.83, 220], [58.27, 116.54, 174.61], [87.31, 174.61, 261.63], [65.41, 130.81, 196]],
+      play([drum, low, high], i, at, d) {
+        if (i === 0) [low, high].forEach((f) => tone(f, at, d * 7, 'sawtooth', 0.16, musicGain));
+        if ([0, 3, 4, 6, 7].includes(i)) tone(drum, at, i % 4 ? 0.15 : 0.45, 'sine', i % 4 ? 0.6 : 1, musicGain);
+        if (i === 4 || i === 6) tone(high * 2, at, d * 1.8, 'triangle', 0.25, musicGain);
+      },
+    },
+  };
   function scheduleMusic() {
+    const tune = TUNES[section];
+    const d = 60 / tune.bpm / 2;
     while (nextStep < ac.currentTime + 0.3) {
-      const bar = Math.floor(step / 8) % 4;
-      const i = step % 8;
-      if (i % 2 === 0) tone(BASS[bar], nextStep, STEP * 1.6, 'triangle', 0.5, musicGain);
-      tone(ARP[bar][[0, 1, 2, 1][i % 4]] * (i >= 4 ? 2 : 1), nextStep, STEP * 0.8, 'square', 0.12, musicGain);
-      nextStep += STEP;
+      const chord = tune.chords[Math.floor(step / tune.len) % tune.chords.length];
+      tune.play(chord, step % tune.len, nextStep, d);
+      nextStep += d;
       step++;
     }
+  }
+
+  // a fresh output on every change, so notes already scheduled by the old tune fall silent
+  function newMusicOutput() {
+    if (!ac) return;
+    if (musicGain) musicGain.disconnect();
+    musicGain = ac.createGain();
+    musicGain.gain.value = 0.05;
+    musicGain.connect(ac.destination);
+    step = 0;
+    nextStep = ac.currentTime + 0.05;
   }
 
   function applySound() {
@@ -328,9 +407,7 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ac = new AC();
-    musicGain = ac.createGain();
-    musicGain.gain.value = 0.05;
-    musicGain.connect(ac.destination);
+    newMusicOutput();
     applySound();
   }
   ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, startAudio, { once: true }));
@@ -360,94 +437,176 @@
     setTimeout(() => splash.remove(), 1700);
   });
 
-  // ---- looping carousel ----
-  // Every slide sits at an offset from the center (0 = visible, -1 = left, +1 = right).
-  // Offsets wrap around, so after the last game comes the first one again.
-  let offs = [];
+  function createCarousel(panel, list, build) {
+    let current = 0;
+    let total = 0;
+    const items = [];
+    const slider = panel.querySelector('.slider');
+    const dotsEl = panel.querySelector('.dots');
+    const prevBtn = panel.querySelector('.nav-arrow.prev');
+    const nextBtn = panel.querySelector('.nav-arrow.next');
 
-  const mod = (k, n) => ((k % n) + n) % n;
-  // offset of slide idx when `center` is in the middle; ties (even counts) go to the `tie` side
-  function wrapOffset(idx, center, tie) {
-    const n = total;
-    let m = mod(idx - center, n);
-    if (m > n / 2) m -= n;
-    else if (m === n / 2) m = tie < 0 ? -m : m;
-    return m;
-  }
+    // ---- looping carousel ----
+    // Every slide sits at an offset from the center (0 = visible, -1 = left, +1 = right).
+    // Offsets wrap around, so after the last game comes the first one again.
+    let offs = [];
 
-  function place(idx, o) {
-    const slide = slider.children[idx];
-    const show = slide.firstElementChild;
-    const a = Math.min(1, Math.abs(o));
-    const c = Math.max(-1.5, Math.min(1.5, o));
-    slide.style.transform = `translateX(${o * 100}%)`;
-    show.style.transform = `translateX(${c * -22}%) rotateY(${c * -40}deg) scale(${1 - a * 0.3})`;
-    show.style.opacity = String(1 - a * 0.75);
-    offs[idx] = o;
-  }
-
-  // move instantly (no transition) — used to bring a slide around to the entry side
-  function placeInstant(idx, o) {
-    const slide = slider.children[idx];
-    slide.classList.add('no-anim');
-    place(idx, o);
-    void slide.offsetWidth; // commit the jump before transitions come back
-    slide.classList.remove('no-anim');
-  }
-
-  function setActive() {
-    [...slider.children].forEach((slide, idx) => {
-      slide.setAttribute('aria-hidden', idx === current ? 'false' : 'true');
-      slide.inert = idx !== current;
-    });
-    update();
-  }
-
-  // dir: +1 = next (slides move left), -1 = previous; steps: how many games to move
-  function move(dir, steps = 1) {
-    if (total < 2 || coinBusy) return;
-    const next = mod(current + dir * steps, total);
-    for (let idx = 0; idx < total; idx++) {
-      const target = wrapOffset(idx, next, -dir);
-      const from = target + dir * steps;
-      // a slide that is not already where the movement should start from wraps around first
-      if (Math.abs(offs[idx] - from) >= 0.999) placeInstant(idx, from);
+    const mod = (k, n) => ((k % n) + n) % n;
+    // offset of slide idx when `center` is in the middle; ties (even counts) go to the `tie` side
+    function wrapOffset(idx, center, tie) {
+      const n = total;
+      let m = mod(idx - center, n);
+      if (m > n / 2) m -= n;
+      else if (m === n / 2) m = tie < 0 ? -m : m;
+      return m;
     }
-    current = next;
-    slideSound(dir);
-    for (let idx = 0; idx < total; idx++) place(idx, wrapOffset(idx, current, -dir));
-    setActive();
-  }
 
-  function goTo(i) {
-    if (total < 2 || i === current) return;
-    const diff = wrapOffset(i, current, 1); // shortest way round
-    move(Math.sign(diff), Math.abs(diff));
-  }
+    function place(idx, o) {
+      const slide = slider.children[idx];
+      const show = slide.firstElementChild;
+      const a = Math.min(1, Math.abs(o));
+      const c = Math.max(-1.5, Math.min(1.5, o));
+      slide.style.transform = `translateX(${o * 100}%)`;
+      show.style.transform = `translateX(${c * -22}%) rotateY(${c * -40}deg) scale(${1 - a * 0.3})`;
+      show.style.opacity = String(1 - a * 0.75);
+      offs[idx] = o;
+    }
 
-  function update() {
-    [...dotsEl.children].forEach((d, i) => {
-      d.classList.toggle('is-active', i === current);
-      d.setAttribute('aria-current', i === current ? 'true' : 'false');
+    // move instantly (no transition) — used to bring a slide around to the entry side
+    function placeInstant(idx, o) {
+      const slide = slider.children[idx];
+      slide.classList.add('no-anim');
+      place(idx, o);
+      void slide.offsetWidth; // commit the jump before transitions come back
+      slide.classList.remove('no-anim');
+    }
+
+    function setActive() {
+      [...slider.children].forEach((slide, idx) => {
+        slide.setAttribute('aria-hidden', idx === current ? 'false' : 'true');
+        slide.inert = idx !== current;
+      });
+      update();
+    }
+
+    // dir: +1 = next (slides move left), -1 = previous; steps: how many games to move
+    function move(dir, steps = 1) {
+      if (total < 2 || coinBusy) return;
+      const next = mod(current + dir * steps, total);
+      for (let idx = 0; idx < total; idx++) {
+        const target = wrapOffset(idx, next, -dir);
+        const from = target + dir * steps;
+        // a slide that is not already where the movement should start from wraps around first
+        if (Math.abs(offs[idx] - from) >= 0.999) placeInstant(idx, from);
+      }
+      current = next;
+      slideSound(dir);
+      for (let idx = 0; idx < total; idx++) place(idx, wrapOffset(idx, current, -dir));
+      setActive();
+    }
+
+    function goTo(i) {
+      if (total < 2 || i === current) return;
+      const diff = wrapOffset(i, current, 1); // shortest way round
+      move(Math.sign(diff), Math.abs(diff));
+    }
+
+    function update() {
+      [...dotsEl.children].forEach((d, i) => {
+        d.classList.toggle('is-active', i === current);
+        d.setAttribute('aria-current', i === current ? 'true' : 'false');
+      });
+    }
+
+    function render(list, build) {
+      total = list.length;
+      list.forEach((game, i) => {
+        const node = build(game);
+        slider.appendChild(node);
+        items.push([node, game]);
+        const dot = document.createElement('button');
+        dot.className = 'dot';
+        dot.setAttribute('aria-label', game.name);
+        dot.addEventListener('click', () => goTo(i));
+        dotsEl.appendChild(dot);
+      });
+      dotsEl.hidden = total < 2;
+      prevBtn.hidden = nextBtn.hidden = total < 2;
+      for (let idx = 0; idx < total; idx++) placeInstant(idx, wrapOffset(idx, 0, 1));
+      setActive();
+    }
+
+    // ---- drag / swipe (mouse + touch) ----
+    let startX = 0;
+    let dragX = 0;
+    let pointerId = null;
+    let moved = false;
+
+    slider.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || total < 2 || coinBusy) return;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      moved = false;
     });
-  }
-
-  function render(games) {
-    total = games.length;
-    games.forEach((game, i) => {
-      slider.appendChild(buildCabinet(game));
-      slideGames.push(game);
-      const dot = document.createElement('button');
-      dot.className = 'dot';
-      dot.setAttribute('aria-label', game.name);
-      dot.addEventListener('click', () => goTo(i));
-      dotsEl.appendChild(dot);
+    slider.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== pointerId) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) < 8) return;
+      if (!moved) {
+        moved = true;
+        try { slider.setPointerCapture(pointerId); } catch (_) { /* pointer already gone */ }
+        slider.classList.add('is-dragging');
+      }
+      dragX = dx;
+      const w = slider.clientWidth || 1;
+      const revealSide = dx < 0 ? 1 : -1; // dragging left reveals the slide on the right
+      for (let idx = 0; idx < total; idx++) place(idx, wrapOffset(idx, current, revealSide) + dx / w);
     });
-    dotsEl.hidden = total < 2;
-    prevBtn.hidden = nextBtn.hidden = total < 2;
-    setLang(lang);
-    for (let idx = 0; idx < total; idx++) placeInstant(idx, wrapOffset(idx, 0, 1));
-    setActive();
+    const endDrag = (e) => {
+      if (e.pointerId !== pointerId) return;
+      pointerId = null;
+      slider.classList.remove('is-dragging');
+      if (!moved) return;
+      const threshold = Math.min(120, slider.clientWidth * 0.15);
+      const dir = dragX < -threshold ? 1 : dragX > threshold ? -1 : 0;
+      if (dir) {
+        move(dir);
+      } else {
+        const back = dragX < 0 ? 1 : -1;
+        for (let idx = 0; idx < total; idx++) place(idx, wrapOffset(idx, current, back));
+      }
+      dragX = 0;
+    };
+    slider.addEventListener('pointerup', endDrag);
+    slider.addEventListener('pointercancel', endDrag);
+    // a drag must not trigger the links underneath
+    slider.addEventListener('click', (e) => {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    slider.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // ---- trackpad horizontal swipe / shift+wheel ----
+    let wheelAcc = 0;
+    let wheelLock = false;
+    slider.addEventListener('wheel', (e) => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelAcc += dx;
+      if (Math.abs(wheelAcc) > 40) {
+        move(Math.sign(wheelAcc));
+        wheelAcc = 0;
+        wheelLock = true;
+        setTimeout(() => { wheelLock = false; }, 700);
+      }
+    }, { passive: false });
+
+    prevBtn.addEventListener('click', () => move(-1));
+    nextBtn.addEventListener('click', () => move(1));
+
+    render(list, build);
+    return { move, items };
   }
 
   // ---- INSERT COIN: zoom on the coin slot, drop a coin, zoom into the screen, go ----
@@ -521,87 +680,43 @@
     document.querySelectorAll('.coin-slot.inserting').forEach((el) => el.classList.remove('inserting'));
   });
 
-  // ---- drag / swipe (mouse + touch) ----
-  let startX = 0;
-  let dragX = 0;
-  let pointerId = null;
-  let moved = false;
-
-  slider.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || total < 2 || coinBusy) return;
-    pointerId = e.pointerId;
-    startX = e.clientX;
-    moved = false;
-  });
-  slider.addEventListener('pointermove', (e) => {
-    if (e.pointerId !== pointerId) return;
-    const dx = e.clientX - startX;
-    if (!moved && Math.abs(dx) < 8) return;
-    if (!moved) {
-      moved = true;
-      try { slider.setPointerCapture(pointerId); } catch (_) { /* pointer already gone */ }
-      slider.classList.add('is-dragging');
-    }
-    dragX = dx;
-    const w = slider.clientWidth || 1;
-    const revealSide = dx < 0 ? 1 : -1; // dragging left reveals the slide on the right
-    for (let idx = 0; idx < total; idx++) place(idx, wrapOffset(idx, current, revealSide) + dx / w);
-  });
-  const endDrag = (e) => {
-    if (e.pointerId !== pointerId) return;
-    pointerId = null;
-    slider.classList.remove('is-dragging');
-    if (!moved) return;
-    const threshold = Math.min(120, slider.clientWidth * 0.15);
-    const dir = dragX < -threshold ? 1 : dragX > threshold ? -1 : 0;
-    if (dir) {
-      move(dir);
-    } else {
-      const back = dragX < 0 ? 1 : -1;
-      for (let idx = 0; idx < total; idx++) place(idx, wrapOffset(idx, current, back));
-    }
-    dragX = 0;
-  };
-  slider.addEventListener('pointerup', endDrag);
-  slider.addEventListener('pointercancel', endDrag);
-  // a drag must not trigger the links underneath
-  slider.addEventListener('click', (e) => {
-    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
-  }, true);
-  slider.addEventListener('dragstart', (e) => e.preventDefault());
-
-  // ---- trackpad horizontal swipe / shift+wheel ----
-  let wheelAcc = 0;
-  let wheelLock = false;
-  slider.addEventListener('wheel', (e) => {
-    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
-    if (!dx) return;
-    e.preventDefault();
-    if (wheelLock) return;
-    wheelAcc += dx;
-    if (Math.abs(wheelAcc) > 40) {
-      move(Math.sign(wheelAcc));
-      wheelAcc = 0;
-      wheelLock = true;
-      setTimeout(() => { wheelLock = false; }, 700);
-    }
-  }, { passive: false });
-
-  prevBtn.addEventListener('click', () => move(-1));
-  nextBtn.addEventListener('click', () => move(1));
   document.addEventListener('keydown', (e) => {
     if (coinBusy) return;
-    if (e.key === 'ArrowLeft') move(-1);
-    if (e.key === 'ArrowRight') move(1);
+    if (e.key === 'ArrowLeft') carousels[section]?.move(-1);
+    if (e.key === 'ArrowRight') carousels[section]?.move(1);
   });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 
+  // ---- tabs: the current one is kept in the url (#games, #tools, #boardgames) ----
+  const tabs = [...document.querySelectorAll('.tab')];
+  function showSection(next) {
+    if (coinBusy || next === section || !tabs.some((tab) => tab.dataset.category === next)) return;
+    section = next;
+    tabs.forEach((tab) => {
+      const on = tab.dataset.category === section;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
+    });
+    document.body.dataset.section = section;
+    newMusicOutput();
+  }
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    showSection(tab.dataset.category);
+    history.replaceState(null, '', `#${section}`);
+  }));
+  window.addEventListener('hashchange', () => showSection(location.hash.slice(1)));
+
   if (window.GAMES && Array.isArray(window.GAMES.games)) {
-    render(window.GAMES.games);
+    carousels.games = createCarousel(document.getElementById('panel-games'), window.GAMES.games, buildCabinet);
+    carousels.tools = createCarousel(document.getElementById('panel-tools'), window.GAMES.tools || [], buildTool);
+    carousels.boardgames = createCarousel(document.getElementById('panel-boardgames'), window.GAMES.boardgames || [], buildTool);
   } else {
     console.error('games.js mancante o non valido');
-    setLang(lang);
-    slider.innerHTML = `<p style="margin:auto;color:#a49fc4">${t('loadError')}</p>`;
+    document.getElementById('slider').innerHTML = `<p style="margin:auto;color:#a49fc4">${t('loadError')}</p>`;
   }
+  setLang(lang);
+  showSection(location.hash.slice(1));
+  history.replaceState(null, '', `#${section}`);
 })();

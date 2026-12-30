@@ -4,7 +4,9 @@ Monopage for all my games: a single, full-screen page (no scrolling, desktop and
 
 ## Features
 
-- **Category tabs** at the top (`Games`, `Boardgames` – the latter is disabled for now).
+- **Category tabs** at the top (`Games`, `Tool`, `Boardgames`); the current one is in the url (`#games`, `#tools`, `#boardgames`) and has its own background tune.
+- **Boardgames section**: box art, logo and box facts; data in the `boardgames` list of `games.js`.
+- **Tool section**: tabletop-themed pages, one look per tool. Data in the `tools` list of `games.js`, styles in `tools.css` (class `tool--<id>`).
 - **Looping 3D carousel** of cabinets: arrows, dots, keyboard (← →), mouse drag, touch swipe and trackpad horizontal swipe.
 - **Arcade cabinet** for every game: illuminated marquee with the logo, CRT screen, joystick and buttons, coin door.
 - **Screen media**: a video (YouTube link or video file, autoplay, muted, looping) or a set of screenshots that crossfade. YouTube videos show only the picture: no title, logo, controls, end screen or suggested videos.
@@ -18,6 +20,7 @@ Monopage for all my games: a single, full-screen page (no scrolling, desktop and
 ```
 index.html            page markup and the cabinet <template>
 style.css             all styles (layout, cabinet, carousel, animations)
+tools.css             tabletop theme of the Tool section
 app.js                carousel, i18n, media, insert-coin sequence
 games.js              the games list (data only)
 assets/<game-id>/     screenshots of each game (only if any)
